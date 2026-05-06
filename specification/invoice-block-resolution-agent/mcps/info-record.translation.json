@@ -1,0 +1,76 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:API_INFORECORD_PROCESS_SRV:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "com.sap.s4/info-record",
+    "title": "SAP S/4HANA Purchasing Info Record MCP Server",
+    "version": "1.0.0",
+    "description": "MCP server for reading purchasing info records from SAP S/4HANA, providing historical price data for three-way match variance analysis"
+  },
+  "tools": [
+    {
+      "name": "list_purchasing_info_records",
+      "title": "List Purchasing Info Records",
+      "description": "Retrieve purchasing info records from SAP S/4HANA. Filter by Supplier and Material to find applicable info records. Returns PurchasingInfoRecord ID, Supplier, Material, InfoRecordCategory.",
+      "openApiType": {
+        "path": "/A_PurchasingInfoRecord",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: Supplier eq '0000100123' and Material eq 'MAT-1001' to filter by vendor and material."
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return (optional)"
+          },
+          {
+            "name": "$expand",
+            "description": "Related entities to expand. Use 'to_PurgInfoRecdOrgPlantData' to include org/plant-specific price data."
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return (optional)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_purchasing_info_record",
+      "title": "Get Purchasing Info Record by Key",
+      "description": "Retrieve a specific purchasing info record by its unique ID. Returns header data including Supplier, Material, InfoRecordCategory.",
+      "openApiType": {
+        "path": "/A_PurchasingInfoRecord('{PurchasingInfoRecord}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchasingInfoRecord",
+            "description": "Purchasing info record unique identifier (e.g. '5300000789')"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_info_record_org_plant_data",
+      "title": "List Info Record Org/Plant Data",
+      "description": "Retrieve org/plant-specific data for purchasing info records. Returns LastPurchaseOrderPrice, PriceUnit, Currency, PlannedDeliveryDuration — the historical price reference used for variance analysis.",
+      "openApiType": {
+        "path": "/A_PurgInfoRecdOrgPlantData",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: PurchasingInfoRecord eq '5300000789' to get pricing data for a specific info record."
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return (optional)"
+          }
+        ]
+      }
+    }
+  ]
+}

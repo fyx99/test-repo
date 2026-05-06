@@ -1,0 +1,10 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: s4-pricing-conditions-mcp-server
+  version: 1.0.0
+
+type: mcp-server
+
+translation: translation.json

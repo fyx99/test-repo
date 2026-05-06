@@ -1,0 +1,306 @@
+{
+  "servers": {
+    "s4-supplier-invoice": {
+      "tools": {
+        "get_blocked_invoice": {
+          "description": "Retrieve a blocked supplier invoice header and its PO-referenced line items from SAP S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "invoice_id": {
+                "type": "string",
+                "description": "SupplierInvoice document number"
+              },
+              "fiscal_year": {
+                "type": "string",
+                "description": "Fiscal year of the invoice"
+              }
+            },
+            "required": ["invoice_id", "fiscal_year"]
+          },
+          "mock_response": {
+            "header": {
+              "SupplierInvoice": "5105600001",
+              "FiscalYear": "2024",
+              "CompanyCode": "1000",
+              "InvoicingParty": "0000100123",
+              "InvoiceGrossAmount": "12500.00",
+              "DocumentCurrency": "EUR",
+              "PaymentBlockingReason": "R",
+              "PostingDate": "2024-03-15",
+              "InvoiceDate": "2024-03-10",
+              "PaymentTerms": "Z030"
+            },
+            "line_items": [
+              {
+                "SupplierInvoiceItem": "1",
+                "PurchaseOrder": "4500000123",
+                "PurchaseOrderItem": "00010",
+                "SupplierInvoiceItemAmount": "12500.00",
+                "InvoicedQuantity": "100",
+                "PurchaseOrderQuantityUnit": "PC"
+              }
+            ]
+          }
+        },
+        "release_invoice_block": {
+          "description": "Clear the payment block on a supplier invoice in SAP S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "invoice_id": {
+                "type": "string",
+                "description": "SupplierInvoice document number"
+              },
+              "fiscal_year": {
+                "type": "string",
+                "description": "Fiscal year of the invoice"
+              },
+              "reason": {
+                "type": "string",
+                "description": "Rationale for the release decision"
+              }
+            },
+            "required": ["invoice_id", "fiscal_year", "reason"]
+          },
+          "mock_response": {
+            "success": true,
+            "PaymentBlockingReason": "",
+            "message": "Invoice block cleared successfully"
+          }
+        }
+      }
+    },
+    "s4-purchase-order": {
+      "tools": {
+        "get_purchase_order": {
+          "description": "Retrieve purchase order header, items, and pricing elements from SAP S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchase_order": {
+                "type": "string",
+                "description": "Purchase order number"
+              },
+              "purchase_order_item": {
+                "type": "string",
+                "description": "PO item number (optional)"
+              }
+            },
+            "required": ["purchase_order"]
+          },
+          "mock_response": {
+            "header": {
+              "PurchaseOrder": "4500000123",
+              "Supplier": "0000100123",
+              "CompanyCode": "1000",
+              "PurchasingOrganization": "1000",
+              "PurchasingGroup": "001",
+              "DocumentDate": "2024-02-01"
+            },
+            "items": [
+              {
+                "PurchaseOrderItem": "00010",
+                "Material": "MAT-1001",
+                "Plant": "1000",
+                "OrderQuantity": "100",
+                "NetPriceAmount": "125.00",
+                "NetPriceCurrency": "EUR",
+                "PriceUnit": "1",
+                "GoodsReceiptIndicator": true,
+                "InvoiceReceiptIndicator": true,
+                "pricing_elements": [
+                  {
+                    "ConditionType": "PB00",
+                    "ConditionRateValue": "125.00",
+                    "ConditionCurrency": "EUR"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "s4-goods-receipt": {
+      "tools": {
+        "get_goods_receipts": {
+          "description": "Retrieve goods receipt confirmation records for a purchase order line from SAP S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "purchase_order": {
+                "type": "string",
+                "description": "Purchase order number"
+              },
+              "purchase_order_item": {
+                "type": "string",
+                "description": "PO item number"
+              }
+            },
+            "required": ["purchase_order", "purchase_order_item"]
+          },
+          "mock_response": {
+            "goods_receipts": [
+              {
+                "MaterialDocument": "5000000456",
+                "MaterialDocumentItem": "0001",
+                "PurchaseOrder": "4500000123",
+                "PurchaseOrderItem": "00010",
+                "OpenQuantity": "98",
+                "PurchaseOrderQuantityUnit": "PC",
+                "PostingDate": "2024-03-01"
+              }
+            ],
+            "total_confirmed_quantity": 98
+          }
+        }
+      }
+    },
+    "s4-pricing-conditions": {
+      "tools": {
+        "get_pricing_conditions": {
+          "description": "Retrieve active pricing condition records for a material/vendor/purchasing org combination from SAP S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "material": {
+                "type": "string",
+                "description": "Material number"
+              },
+              "vendor": {
+                "type": "string",
+                "description": "Vendor number"
+              },
+              "purchasing_org": {
+                "type": "string",
+                "description": "Purchasing organization code"
+              },
+              "plant": {
+                "type": "string",
+                "description": "Plant code (optional)"
+              }
+            },
+            "required": ["material", "vendor", "purchasing_org"]
+          },
+          "mock_response": {
+            "active_conditions": [
+              {
+                "ConditionRecord": "0000700001",
+                "ConditionType": "PB00",
+                "ConditionRateValue": "125.00",
+                "ConditionCurrency": "EUR",
+                "ValidityStartDate": "2024-01-01",
+                "ValidityEndDate": "2024-12-31"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "s4-info-record": {
+      "tools": {
+        "get_info_record": {
+          "description": "Retrieve purchasing info record from SAP S/4HANA for a vendor/material combination.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "vendor": {
+                "type": "string",
+                "description": "Vendor number"
+              },
+              "material": {
+                "type": "string",
+                "description": "Material number"
+              },
+              "purchasing_org": {
+                "type": "string",
+                "description": "Purchasing organization code"
+              },
+              "plant": {
+                "type": "string",
+                "description": "Plant code (optional)"
+              }
+            },
+            "required": ["vendor", "material", "purchasing_org"]
+          },
+          "mock_response": {
+            "header": {
+              "PurchasingInfoRecord": "5300000789",
+              "Supplier": "0000100123",
+              "Material": "MAT-1001",
+              "InfoRecordCategory": "0"
+            },
+            "org_plant_data": {
+              "PurchasingOrganization": "1000",
+              "Plant": "1000",
+              "LastPurchaseOrderPrice": "124.00",
+              "PriceUnit": "1",
+              "Currency": "EUR",
+              "PlannedDeliveryDuration": "7"
+            }
+          }
+        }
+      }
+    },
+    "escalation-service": {
+      "tools": {
+        "escalate_to_clerk": {
+          "description": "Deliver a structured escalation payload to the AP clerk for invoices that cannot be auto-released.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "invoice_id": {
+                "type": "string",
+                "description": "Invoice document number"
+              },
+              "fiscal_year": {
+                "type": "string",
+                "description": "Fiscal year"
+              },
+              "vendor": {
+                "type": "string",
+                "description": "Vendor number"
+              },
+              "invoice_amount": {
+                "type": "number",
+                "description": "Invoice gross amount"
+              },
+              "currency": {
+                "type": "string",
+                "description": "Invoice currency"
+              },
+              "root_cause": {
+                "type": "string",
+                "description": "Root cause classification"
+              },
+              "variance_summary": {
+                "type": "string",
+                "description": "Per-line variance breakdown"
+              },
+              "recommendation": {
+                "type": "string",
+                "description": "Agent recommendation"
+              },
+              "confidence_score": {
+                "type": "number",
+                "description": "Confidence score"
+              },
+              "reasoning": {
+                "type": "string",
+                "description": "Full reasoning narrative"
+              }
+            },
+            "required": ["invoice_id", "fiscal_year", "vendor", "invoice_amount", "currency", "root_cause", "recommendation", "confidence_score", "reasoning"]
+          },
+          "mock_response": {
+            "escalation_id": "esc-mock-001",
+            "clerk_notified": true,
+            "notification_channel": "email",
+            "clerk_email": "ap.clerk@danfoss.com"
+          }
+        }
+      }
+    }
+  }
+}

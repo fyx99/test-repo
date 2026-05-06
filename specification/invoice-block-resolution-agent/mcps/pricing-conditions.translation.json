@@ -1,0 +1,61 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:API_PURGPRCGCONDITIONRECORD_SRV:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "com.sap.s4/pricing-conditions",
+    "title": "SAP S/4HANA Pricing Conditions MCP Server",
+    "version": "1.0.0",
+    "description": "MCP server for reading purchasing pricing condition records and their validity periods from SAP S/4HANA"
+  },
+  "tools": [
+    {
+      "name": "list_pricing_condition_records",
+      "title": "List Pricing Condition Records",
+      "description": "Retrieve pricing condition records for purchasing from SAP S/4HANA. Filter by material, vendor, and purchasing org to find applicable price conditions. Returns ConditionType, ConditionRateValue, ConditionCurrency per record.",
+      "openApiType": {
+        "path": "/A_PurgPrcgConditionRecord",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: Material eq 'MAT-1001' and SupplierWithholdingTax eq '0000100123' to filter by material and vendor."
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return (optional)"
+          },
+          {
+            "name": "$expand",
+            "description": "Related entities to expand. Use 'to_PurgPrcgCndnRecdValidity' to include validity periods."
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return (optional)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_pricing_condition_validity_periods",
+      "title": "List Pricing Condition Validity Periods",
+      "description": "Retrieve validity periods for purchasing pricing condition records. Filter by ConditionRecord to get start and end dates for a specific condition. Returns ValidityStartDate and ValidityEndDate.",
+      "openApiType": {
+        "path": "/A_PurgPrcgCndnRecdValidity",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: ConditionRecord eq '0000700001' to get validity for a specific record."
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return (optional)"
+          }
+        ]
+      }
+    }
+  ]
+}

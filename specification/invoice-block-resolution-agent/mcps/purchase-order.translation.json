@@ -1,0 +1,91 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:CE_PURCHASEORDER_0001:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "com.sap.s4/purchase-order",
+    "title": "SAP S/4HANA Purchase Order MCP Server",
+    "version": "1.0.0",
+    "description": "MCP server for reading purchase order headers, items, and pricing elements from SAP S/4HANA"
+  },
+  "tools": [
+    {
+      "name": "get_purchase_order_header",
+      "title": "Get Purchase Order Header",
+      "description": "Retrieve a purchase order header by its document number. Returns Supplier, CompanyCode, PurchasingOrganization, PurchasingGroup, DocumentDate.",
+      "openApiType": {
+        "path": "/PurchaseOrder/{PurchaseOrder}",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase order document number (e.g. '4500000123')"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_purchase_order_items",
+      "title": "List Purchase Order Items",
+      "description": "Retrieve all items for a purchase order. Returns per-item data: OrderQuantity, NetPriceAmount, NetPriceCurrency, Material, Plant, GoodsReceiptIndicator, InvoiceReceiptIndicator.",
+      "openApiType": {
+        "path": "/PurchaseOrder/{PurchaseOrder}/_PurchaseOrderItem",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase order document number"
+          },
+          {
+            "name": "$filter",
+            "description": "OData filter expression (optional)"
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return (optional)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_purchase_order_item",
+      "title": "Get Purchase Order Item",
+      "description": "Retrieve a specific purchase order item by PO number and item number. Returns OrderQuantity, NetPriceAmount, NetPriceCurrency, Material, Plant, GoodsReceiptIndicator, InvoiceReceiptIndicator.",
+      "openApiType": {
+        "path": "/PurchaseOrderItem/{PurchaseOrder}/{PurchaseOrderItem}",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase order document number"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Purchase order item number (e.g. '00010')"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_purchase_order_pricing_elements",
+      "title": "List Purchase Order Item Pricing Elements",
+      "description": "Retrieve pricing elements (condition records) for a specific purchase order item. Returns ConditionType, ConditionRateValue, ConditionCurrency, ConditionQuantity.",
+      "openApiType": {
+        "path": "/PurchaseOrderItem/{PurchaseOrder}/{PurchaseOrderItem}/_PurOrdPricingElement",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase order document number"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Purchase order item number"
+          }
+        ]
+      }
+    }
+  ]
+}

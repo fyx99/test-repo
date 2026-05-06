@@ -1,0 +1,65 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:SSPOPENITMGOODSRECEIPT_0001:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "com.sap.s4/goods-receipt",
+    "title": "SAP S/4HANA Goods Receipt Confirmations MCP Server",
+    "version": "1.0.0",
+    "description": "MCP server for reading goods receipt confirmation records from SAP S/4HANA, used for three-way match quantity verification"
+  },
+  "tools": [
+    {
+      "name": "list_goods_receipt_confirmations",
+      "title": "List Goods Receipt Confirmations",
+      "description": "Retrieve goods receipt confirmation records from SAP S/4HANA. Filter by PurchaseOrder and PurchaseOrderItem to get confirmed quantities for a specific PO line. Returns OpenQuantity and PurchaseOrderQuantityUnit per GR document.",
+      "openApiType": {
+        "path": "/A_SSPOpenItemGoodsReceipt",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: PurchaseOrder eq '4500000123' and PurchaseOrderItem eq '00010' to filter by PO line."
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return (optional)"
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return (optional)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_goods_receipt_confirmation_by_key",
+      "title": "Get Goods Receipt Confirmation by Key",
+      "description": "Retrieve a specific goods receipt confirmation record by its composite key: PurchaseRequisition, PurchaseOrder, PurchaseOrderItem, PurchaseRequisitionItem.",
+      "openApiType": {
+        "path": "/A_SSPOpenItemGoodsReceipt/{PurchaseRequisition}/{PurchaseOrder}/{PurchaseOrderItem}/{PurchaseRequisitionItem}",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchaseRequisition",
+            "description": "Purchase requisition number"
+          },
+          {
+            "name": "PurchaseOrder",
+            "description": "Purchase order number"
+          },
+          {
+            "name": "PurchaseOrderItem",
+            "description": "Purchase order item number"
+          },
+          {
+            "name": "PurchaseRequisitionItem",
+            "description": "Purchase requisition item number"
+          }
+        ]
+      }
+    }
+  ]
+}

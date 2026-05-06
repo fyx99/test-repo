@@ -1,0 +1,18 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: invoice-block-resolution
+  version: 1.0.0
+  description: >
+    Autonomous AI agent for Danfoss that investigates blocked supplier invoices in SAP S/4HANA,
+    performs three-way match variance analysis (PO ↔ GR ↔ Invoice), and either autonomously
+    releases the payment block or escalates with a structured recommendation to the AP clerk.
+
+assets:
+  - ref: ./assets/invoice-block-resolution-agent/asset.yaml
+  - ref: ./assets/s4-supplier-invoice-mcp-server/asset.yaml
+  - ref: ./assets/s4-purchase-order-mcp-server/asset.yaml
+  - ref: ./assets/s4-goods-receipt-mcp-server/asset.yaml
+  - ref: ./assets/s4-pricing-conditions-mcp-server/asset.yaml
+  - ref: ./assets/s4-info-record-mcp-server/asset.yaml

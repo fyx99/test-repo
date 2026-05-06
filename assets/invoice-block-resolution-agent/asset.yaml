@@ -1,0 +1,52 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: invoice-block-resolution-agent
+  version: 1.0.0
+
+type: agent
+
+container:
+  buildPath: .
+  port: 5000
+
+models:
+  - executableId: aicore
+    name: anthropic--claude-4.5-sonnet
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
+
+requires:
+  - name: s4-supplier-invoice-mcp-server
+    kind: mcp-server
+    ordId: sap.s4:apiResource:API_SUPPLIERINVOICE_PROCESS_SRV_MCP:v1
+  - name: s4-purchase-order-mcp-server
+    kind: mcp-server
+    ordId: sap.s4:apiResource:CE_PURCHASEORDER_0001_MCP:v1
+  - name: s4-goods-receipt-mcp-server
+    kind: mcp-server
+    ordId: sap.s4:apiResource:SSPOPENITMGOODSRECEIPT_0001_MCP:v1
+  - name: s4-pricing-conditions-mcp-server
+    kind: mcp-server
+    ordId: sap.s4:apiResource:API_PURGPRCGCONDITIONRECORD_SRV_MCP:v1
+  - name: s4-info-record-mcp-server
+    kind: mcp-server
+    ordId: sap.s4:apiResource:API_INFORECORD_PROCESS_SRV_MCP:v1

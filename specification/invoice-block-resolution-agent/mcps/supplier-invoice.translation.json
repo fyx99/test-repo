@@ -1,0 +1,102 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:API_SUPPLIERINVOICE_PROCESS_SRV:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "com.sap.s4/supplier-invoice",
+    "title": "SAP S/4HANA Supplier Invoice MCP Server",
+    "version": "1.0.0",
+    "description": "MCP server for reading and releasing blocked supplier invoices in SAP S/4HANA via the Supplier Invoice OData API"
+  },
+  "tools": [
+    {
+      "name": "list_supplier_invoices",
+      "title": "List Supplier Invoices",
+      "description": "Retrieve a list of supplier invoices from SAP S/4HANA. Use $filter to narrow results (e.g. filter by PaymentBlockingReason to find blocked invoices). Returns invoice headers including CompanyCode, InvoicingParty, InvoiceGrossAmount, DocumentCurrency, PaymentBlockingReason, PostingDate.",
+      "openApiType": {
+        "path": "/A_SupplierInvoice",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: PaymentBlockingReason ne '' to list all blocked invoices."
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return."
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return."
+          },
+          {
+            "name": "$skip",
+            "description": "Number of records to skip for pagination."
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_supplier_invoice",
+      "title": "Get Supplier Invoice by Key",
+      "description": "Retrieve a single supplier invoice by its document number and fiscal year. Returns invoice header fields: CompanyCode, InvoicingParty, InvoiceGrossAmount, DocumentCurrency, PaymentBlockingReason, PostingDate.",
+      "openApiType": {
+        "path": "/A_SupplierInvoice(SupplierInvoice='{SupplierInvoice}',FiscalYear='{FiscalYear}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "SupplierInvoice",
+            "description": "Supplier invoice document number (e.g. '5105600001')"
+          },
+          {
+            "name": "FiscalYear",
+            "description": "Fiscal year of the invoice (e.g. '2024')"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_supplier_invoice_line_items",
+      "title": "Get Supplier Invoice PO Reference Line Items",
+      "description": "Retrieve the PO-referenced line items for a supplier invoice. Returns per-item data including SupplierInvoiceItem, PurchaseOrder, PurchaseOrderItem, SupplierInvoiceItemAmount, InvoicedQuantity, PurchaseOrderQuantityUnit.",
+      "openApiType": {
+        "path": "/A_SupplierInvoice(SupplierInvoice='{SupplierInvoice}',FiscalYear='{FiscalYear}')/to_SuplrInvcItemPurOrdRef",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "SupplierInvoice",
+            "description": "Supplier invoice document number"
+          },
+          {
+            "name": "FiscalYear",
+            "description": "Fiscal year of the invoice"
+          }
+        ]
+      }
+    },
+    {
+      "name": "release_supplier_invoice_block",
+      "title": "Release Supplier Invoice Payment Block",
+      "description": "⚠️ WRITE OPERATION — clears the payment block on a supplier invoice by setting PaymentBlockingReason to empty string. Only call this when all variance analysis confirms the invoice is safe to release. Requires SupplierInvoice and FiscalYear as path parameters.",
+      "openApiType": {
+        "path": "/A_SupplierInvoice(SupplierInvoice='{SupplierInvoice}',FiscalYear='{FiscalYear}')",
+        "method": "patch",
+        "requestBody": {
+          "contentType": "application/json"
+        },
+        "parameters": [
+          {
+            "name": "SupplierInvoice",
+            "description": "Supplier invoice document number"
+          },
+          {
+            "name": "FiscalYear",
+            "description": "Fiscal year of the invoice"
+          }
+        ]
+      }
+    }
+  ]
+}
